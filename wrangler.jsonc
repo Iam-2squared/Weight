@@ -18,7 +18,8 @@
     "command": "node cloudflare-build.cjs"
   },
   "vars": {
-    "NODE_ENV": "production"
+    "NODE_ENV": "production",
+    "KGS_WEIGHT_API_ORIGIN": "https://kgs01.yosuke-gw.workers.dev"
   },
   "workers_dev": true,
   "preview_urls": false
