@@ -23,5 +23,8 @@
     "KGS_WEIGHT_API_ORIGIN": "https://kgs01.yosuke-gw.workers.dev"
   },
   "workers_dev": true,
-  "preview_urls": false
+  "preview_urls": false,
+  "observability": {
+    "enabled": true
+  }
 }
