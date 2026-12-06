@@ -77,7 +77,7 @@ function parseLogin(body) {
   if (body.action!=="login" || Object.keys(body).length!==(Object.hasOwn(body,"cohortCode")?4:3) || Object.keys(body).some(k=>!["action","attendanceNumber","pin","cohortCode"].includes(k)) || Object.hasOwn(body,"cohortCode")&&!["202511","202612"].includes(body.cohortCode))return null;
   const n = body.attendanceNumber;
   const attendanceNumber = typeof n === "number" ? n : typeof n === "string" && /^\d{1,2}$/.test(n) ? Number(n) : NaN;
-  if (!Number.isInteger(attendanceNumber) || !((attendanceNumber >= 1 && attendanceNumber <= 40) || attendanceNumber === 99)) return null;
+  if (!Number.isInteger(attendanceNumber) || !((attendanceNumber >= 1 && attendanceNumber <= (body.cohortCode==='202612'?42:40)) || (body.cohortCode!=='202612'&&attendanceNumber === 99))) return null;
   if (typeof body.pin !== "string" || !/^\d{4}$/.test(body.pin)) return null;
   return {attendanceNumber, accountPin: body.pin,...(body.cohortCode?{cohortCode:body.cohortCode}:{})};
 }

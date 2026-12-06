@@ -596,7 +596,7 @@ export default function App() {
             <form className="login-form" onSubmit={event=>void signIn(event)}>
               <label htmlFor="kgs-cohort">入学年・期生</label><select id="kgs-cohort" value={cohortCode} onChange={event=>setCohortCode(event.target.value)} disabled={loginBusy} required><option value="202511">2025年度入学・11期生</option><option value="202612">2026年度入学・12期生</option></select><label htmlFor="kgs-number">出席番号</label>
               <input id="kgs-number" type="text" inputMode="numeric" autoComplete="off" maxLength={2}
-                required pattern="(?:[1-9]|[1-3][0-9]|40|99)"
+                required pattern={cohortCode==="202612"?"(?:[1-9]|[1-3][0-9]|4[0-2])":"(?:[1-9]|[1-3][0-9]|40|99)"}
                 value={attendance} onChange={event=>setAttendance(event.target.value.replace(/\D/g,"").slice(0,2))}
                 placeholder="例：12"/>
               <label htmlFor="kgs-pin">4桁PIN</label>
