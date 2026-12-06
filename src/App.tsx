@@ -65,6 +65,7 @@ export default function App() {
   const [loginBusy, setLoginBusy] = useState(false);
   const [loginError, setLoginError] = useState("");
   const [attendance, setAttendance] = useState("");
+  const [cohortCode,setCohortCode]=useState("202511");
   const [pin, setPin] = useState("");
   const [tab, setTab] = useState<Tab>("daily");
   const [measuring, setMeasuring] = useState(false);
@@ -229,7 +230,7 @@ export default function App() {
         method:"POST",
         credentials:"same-origin",
         headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({action:"login",attendanceNumber:attendance, pin})
+        body:JSON.stringify({action:"login",attendanceNumber:attendance, pin,cohortCode})
       });
       setPin("");
       const result = await response.json();
@@ -587,13 +588,13 @@ export default function App() {
         <div className="login-backdrop" onMouseDown={event=>{if(event.target===event.currentTarget&&!loginBusy){setLoginOpen(false);setPin("");}}}>
           <section className="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
             <div className="login-heading">
-              <div><span className="login-overline">KGS 11th</span><h2 id="login-title">ログイン</h2></div>
+              <div><span className="login-overline">KGS</span><h2 id="login-title">ログイン</h2></div>
               <button type="button" className="login-close" onClick={()=>{setLoginOpen(false);setPin("");}} disabled={loginBusy} aria-label="閉じる">×</button>
             </div>
-            <p className="login-description">KGS 11thの出席番号とPINを入力</p>
+            <p className="login-description">KGSの出席番号とPINを入力</p>
             <p className="login-ranking-notice">ログインすると名前と腕立ての記録がKGSログインユーザーに自動表示されます。</p>
             <form className="login-form" onSubmit={event=>void signIn(event)}>
-              <label htmlFor="kgs-number">出席番号</label>
+              <label htmlFor="kgs-cohort">入学年・期生</label><select id="kgs-cohort" value={cohortCode} onChange={event=>setCohortCode(event.target.value)} disabled={loginBusy} required><option value="202511">2025年度入学・11期生</option><option value="202612">2026年度入学・12期生</option></select><label htmlFor="kgs-number">出席番号</label>
               <input id="kgs-number" type="text" inputMode="numeric" autoComplete="off" maxLength={2}
                 required pattern="(?:[1-9]|[1-3][0-9]|40|99)"
                 value={attendance} onChange={event=>setAttendance(event.target.value.replace(/\D/g,"").slice(0,2))}
@@ -606,7 +607,7 @@ export default function App() {
               <button type="submit" className="login-submit" disabled={loginBusy}>{loginBusy?"確認中…":"ログイン"}</button>
             </form>
             <a className="kgs-link" href="https://kgs01-git-codex-kgs01-shared-release-iam-2squareds-projects.vercel.app/"
-              target="_blank" rel="noopener noreferrer">KGS 11thを開く</a>
+              target="_blank" rel="noopener noreferrer">KGSを開く</a>
           </section>
         </div>
       )}
